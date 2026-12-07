@@ -48,7 +48,8 @@ python3 herramientas/generar.py
 1. Copie un archivo de `contenido/` y cámbiele el nombre (`AAAA-MM-DD-tema.md`).
 2. Edite el encabezado: `slug`, `titulo`, `categoria` (`subastas` o `autos-nuevos`), `fecha`, `resumen`, `dato`, `icono` (`martillo`, `grafica`, `gasolina`, `podio`, `auto`, `hoja`), `fuente_nombre`, `fuente_url` y, si hace falta, líneas `extra: Nombre|URL`. Ponga `destacado: si` en la nota principal y quítelo de la anterior.
 3. Escriba el texto: párrafos separados por una línea en blanco, `## Subtítulo` y listas con `- `.
-4. Ejecute `python3 herramientas/generar.py` y suba los archivos generados.
+4. Si la nota necesita una foto nueva, ejecute `python3 herramientas/fotos.py`. Baja una imagen de Wikimedia Commons con licencia de uso comercial, la guarda en `img/fotos/` y anota el crédito en `img/creditos.json`.
+5. Ejecute `python3 herramientas/generar.py` y suba los archivos generados.
 
 Los indicadores de la barra superior se editan en la lista `INDICADORES` de `herramientas/generar.py`.
 

@@ -28,10 +28,10 @@ OG_IMAGE = "/img/og-carmagister.png"
 
 # ---------- Indicadores de la barra superior (editar cada semana) ----------
 INDICADORES = [
-    {"et": "Índice Manheim (mitad de octubre)", "val": "207.4", "var": "+2.2% anual; octubre completo ~6 nov.", "clase": "sube", "slug": "manheim-mitad-octubre-2074"},
-    {"et": "Black Book (semana 24 oct.)", "val": "-0.71%", "var": "mayoreo semanal; conversión 58%", "clase": "baja", "slug": "black-book-semana-24-octubre-071"},
-    {"et": "Gasolina regular (AAA, 2 nov.)", "val": "$4.17/gal", "var": "diésel $6.29/gal", "clase": "baja", "slug": "aaa-gasolina-417-diesel-629"},
-    {"et": "ACV (ya de Copart)", "val": "Fuera de bolsa", "var": "NYSE la retiró el 27 oct.", "clase": "neutro", "slug": "acv-sale-de-bolsa-nyse"},
+    {"et": "Índice Manheim (noviembre)", "val": "207.0", "var": "+0.1% en el mes; +0.8% anual", "clase": "sube", "slug": "manheim-noviembre-207"},
+    {"et": "Black Book (semana 28 nov.)", "val": "-0.49%", "var": "mayoreo semanal; conversión 60%", "clase": "baja", "slug": "black-book-semana-28-noviembre-049"},
+    {"et": "Gasolina regular (AAA, 7 dic.)", "val": "$3.48/gal", "var": "diésel $5.46/gal", "clase": "baja", "slug": "aaa-gasolina-348-diesel-546"},
+    {"et": "Ventas de autos nuevos (nov.)", "val": "15.7M", "var": "SAAR; volumen 1.2 millones", "clase": "neutro", "slug": "cox-ventas-noviembre-saar-157"},
 ]
 
 CATEGORIAS = {
@@ -191,9 +191,57 @@ def nav_html(prefijo, seccion):
     return "\n    ".join(partes)
 
 
-def cabeza(titulo, descripcion, prefijo, ruta, seccion=None, tipo="website", fecha=None, noindex=False):
+def cargar_fotos():
+    ruta = RAIZ / "img" / "creditos.json"
+    if not ruta.exists():
+        return {}
+    return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+def asignar_foto(a, fotos):
+    foto = fotos.get(a["slug"])
+    if foto and (RAIZ / foto["archivo"]).exists():
+        a["foto"] = foto
+
+
+def pieza_imagen(a, prefijo):
+    foto = a.get("foto")
+    if foto:
+        return f'<img src="{prefijo}{foto["archivo"]}" alt="{e(foto["alt"])}">'
+    return ""
+
+
+def credito_corto(a):
+    foto = a.get("foto")
+    if not foto:
+        return ""
+    return f'<span class="credito-mini">Foto: {e(foto["autor"])}, {e(foto["licencia"])}</span>'
+
+
+def credito_largo(a, prefijo_no_usado=""):
+    foto = a.get("foto")
+    if not foto:
+        return ""
+    return (
+        f'<figcaption class="credito">Foto: {e(foto["autor"])}. '
+        f'<a href="{e(foto["fuente_url"])}" target="_blank" rel="noopener">{e(foto["fuente"])}</a>, '
+        f'<a href="{e(foto["licencia_url"])}" target="_blank" rel="noopener">{e(foto["licencia"])}</a>.</figcaption>'
+    )
+
+
+def imagen_og(a):
+    foto = a.get("foto")
+    if foto:
+        return SITIO + "/" + foto["archivo"], foto["alt"], 1200, 675
+    return SITIO + OG_IMAGE, MARCA, 1200, 630
+
+
+def cabeza(titulo, descripcion, prefijo, ruta, seccion=None, tipo="website", fecha=None, noindex=False, og=None):
     url = canon(ruta)
-    imagen = SITIO + OG_IMAGE
+    if og:
+        imagen, alt_img, ancho, alto = og
+    else:
+        imagen, alt_img, ancho, alto = SITIO + OG_IMAGE, MARCA, 1200, 630
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     publicado = f'<meta property="article:published_time" content="{e(fecha)}">\n' if fecha else ""
     return f'''<!DOCTYPE html>
@@ -211,9 +259,9 @@ def cabeza(titulo, descripcion, prefijo, ruta, seccion=None, tipo="website", fec
 <meta property="og:description" content="{e(descripcion)}">
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(imagen)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(MARCA)}">
+<meta property="og:image:width" content="{ancho}">
+<meta property="og:image:height" content="{alto}">
+<meta property="og:image:alt" content="{e(alt_img)}">
 {publicado}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DesnudandoN">
 <meta name="twitter:title" content="{e(titulo)}">
@@ -275,7 +323,8 @@ def pie(prefijo):
 
 def tarjeta(a, prefijo):
     return f'''<a class="tarjeta" href="{prefijo}articulos/{a["slug"]}.html">
-  <div class="imagen" style="background-image:url('{prefijo}img/{a["slug"]}.svg')" role="img" aria-label="Ilustración: {e(a["titulo"])}"></div>
+  <div class="imagen">{pieza_imagen(a, prefijo)}</div>
+  {credito_corto(a)}
   <div class="cuerpo">
     <span><span class="etiqueta {a["categoria"]}">{CATEGORIAS[a["categoria"]]["nombre"]}</span></span>
     <h3>{e(a["titulo"])}</h3>
@@ -330,13 +379,14 @@ def pagina_inicio(arts):
     h += f'<section class="indicadores" aria-label="Indicadores del mercado"><div class="contenedor">{ind}</div></section>\n<main id="contenido">\n'
     h += f'''<section class="contenedor destacado" aria-label="Noticia destacada">
   <a class="destacado-tarjeta" href="articulos/{dest["slug"]}.html">
-    <div class="imagen" style="background-image:url('img/{dest["slug"]}.svg')" role="img" aria-label="Ilustración: {e(dest["titulo"])}"></div>
+    <div class="imagen">{pieza_imagen(dest, "")}</div>
     <div class="cuerpo">
       <span><span class="etiqueta {dest["categoria"]}">Destacado · {CATEGORIAS[dest["categoria"]]["nombre"]}</span></span>
       <h1>{e(dest["titulo"])}</h1>
       <p>{e(dest["resumen"])}</p>
       <span class="meta"><time datetime="{dest["fecha"]}">{fecha_larga(dest["fecha"])}</time></span>
       <span class="leer">Leer la nota →</span>
+      {credito_corto(dest)}
     </div>
   </a>
 </section>
@@ -371,7 +421,8 @@ def pagina_articulo(a, arts):
     rel = relacionados(a, arts)
     ruta = f'articulos/{a["slug"]}.html'
     titulo = f'{a["titulo"]} | {MARCA}'
-    h = cabeza(titulo, a["resumen"], "../", ruta, seccion=a["categoria"], tipo="article", fecha=a["fecha"])
+    og = imagen_og(a)
+    h = cabeza(titulo, a["resumen"], "../", ruta, seccion=a["categoria"], tipo="article", fecha=a["fecha"], og=og)
     h += json_ld({
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -380,7 +431,7 @@ def pagina_articulo(a, arts):
         "datePublished": a["fecha"],
         "dateModified": a["fecha"],
         "inLanguage": "es",
-        "image": f'{SITIO}/img/{a["slug"]}.svg',
+        "image": og[0],
         "mainEntityOfPage": canon(ruta),
         "author": {"@type": "Organization", "name": MARCA},
         "publisher": {
@@ -401,7 +452,7 @@ def pagina_articulo(a, arts):
     minutos = max(1, round(a["palabras"] / 200))
     h += f'''<main id="contenido">
 <article class="articulo">
-  <div class="portada" style="background-image:url('../img/{a["slug"]}.svg')" role="img" aria-label="Ilustración: {e(a["titulo"])}"></div>
+  <figure class="portada-figura"><div class="portada">{pieza_imagen(a, "../")}</div>{credito_largo(a)}</figure>
   <div class="contenido">
     <div class="migas"><a href="../index.html">Inicio</a> · <a href="../{a["categoria"]}.html">{cat["nombre"]}</a></div>
     <span class="etiqueta {a["categoria"]}">{cat["nombre"]}</span>
@@ -557,7 +608,10 @@ def escribir_manifest():
 
 def main():
     arts = [leer_articulo(p) for p in sorted((RAIZ / "contenido").glob("*.md"))]
-    arts.sort(key=lambda a: a["fecha"], reverse=True)
+    fotos = cargar_fotos()
+    for a in arts:
+        asignar_foto(a, fotos)
+    arts.sort(key=lambda a: (a["fecha"], a.get("destacado") == "si"), reverse=True)
     (RAIZ / "articulos").mkdir(exist_ok=True)
     (RAIZ / "img").mkdir(exist_ok=True)
     for a in arts:
