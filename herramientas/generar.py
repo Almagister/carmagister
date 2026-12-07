@@ -37,6 +37,7 @@ INDICADORES = [
 CATEGORIAS = {
     "subastas": {"nombre": "Subastas", "colores": ("#E3262E", "#0E1116"), "acento": "#F5F3EE"},
     "autos-nuevos": {"nombre": "Autos nuevos", "colores": ("#3a4250", "#0E1116"), "acento": "#F5F3EE"},
+    "modelos": {"nombre": "Modelos y tecnología", "colores": ("#E3262E", "#3a1a1c"), "acento": "#F5F3EE"},
 }
 
 # Orden fijo. La lista es la única fuente de iconos: no hay otras redes.
@@ -177,6 +178,7 @@ def nav_html(prefijo, seccion):
     items = [
         ("subastas", "Subastas", f"{prefijo}subastas.html"),
         ("autos-nuevos", "Autos nuevos", f"{prefijo}autos-nuevos.html"),
+        ("modelos", "Modelos", f"{prefijo}modelos.html"),
         ("todas", "Todas", f"{prefijo}todas.html"),
         ("acerca", "Acerca", f"{prefijo}acerca.html"),
     ]
@@ -303,6 +305,7 @@ def pie(prefijo):
   <div><h2>Secciones</h2><ul>
     <li><a href="{prefijo}subastas.html">Subastas</a></li>
     <li><a href="{prefijo}autos-nuevos.html">Autos nuevos</a></li>
+    <li><a href="{prefijo}modelos.html">Modelos y tecnología</a></li>
     <li><a href="{prefijo}todas.html">Todas las noticias</a></li>
     <li><a href="{prefijo}acerca.html">Acerca de</a></li>
   </ul></div>
@@ -366,8 +369,10 @@ def pagina_inicio(arts):
     dest = next((a for a in arts if a.get("destacado") == "si"), arts[0])
     subastas = [a for a in arts if a["categoria"] == "subastas"][:6]
     nuevos = [a for a in arts if a["categoria"] == "autos-nuevos"][:6]
+    modelos = [a for a in arts if a["categoria"] == "modelos"][:6]
     n_sub = sum(1 for a in arts if a["categoria"] == "subastas")
     n_nue = sum(1 for a in arts if a["categoria"] == "autos-nuevos")
+    n_mod = sum(1 for a in arts if a["categoria"] == "modelos")
     ind = "".join(
         f'<a class="indicador" href="articulos/{i["slug"]}.html"><div class="et">{e(i["et"])}</div><div class="val">{e(i["val"])}</div><div class="var {i["clase"]}">{e(i["var"])}</div></a>'
         for i in INDICADORES
@@ -397,6 +402,10 @@ def pagina_inicio(arts):
 <section class="contenedor seccion" id="autos-nuevos">
   <div class="seccion-cabecera"><h2><span class="punto"></span>Autos nuevos</h2><p>Lanzamientos, precios, ventas y recalls · <a class="ver-todas" href="autos-nuevos.html">Ver las {n_nue} →</a></p></div>
   <div class="rejilla">{"".join(tarjeta(a, "") for a in nuevos)}</div>
+</section>
+<section class="contenedor seccion" id="modelos">
+  <div class="seccion-cabecera"><h2><span class="punto"></span>Modelos y tecnología</h2><p>Híbridos, eléctricos y asistencias de 2026 y 2027 · <a class="ver-todas" href="modelos.html">Ver los {n_mod} →</a></p></div>
+  <div class="rejilla">{"".join(tarjeta(a, "") for a in modelos)}</div>
 </section>
 {bloque_redes()}
 </main>
@@ -561,7 +570,7 @@ def pagina_404():
 
 def escribir_sitemap(arts):
     urls = [("index.html", max(a["fecha"] for a in arts))]
-    for ruta, filtro in (("subastas.html", "subastas"), ("autos-nuevos.html", "autos-nuevos"), ("todas.html", None)):
+    for ruta, filtro in (("subastas.html", "subastas"), ("autos-nuevos.html", "autos-nuevos"), ("modelos.html", "modelos"), ("todas.html", None)):
         fechas = [a["fecha"] for a in arts if filtro is None or a["categoria"] == filtro]
         urls.append((ruta, max(fechas)))
     urls.append(("acerca.html", "2026-12-07"))
@@ -624,6 +633,9 @@ def main():
         encoding="utf-8")
     (RAIZ / "autos-nuevos.html").write_text(
         pagina_archivo(arts, "Autos nuevos", "Lanzamientos, precios, ventas y recalls de autos nuevos en Estados Unidos.", "autos-nuevos.html", "autos-nuevos"),
+        encoding="utf-8")
+    (RAIZ / "modelos.html").write_text(
+        pagina_archivo(arts, "Modelos y tecnología", "Modelos 2026 y 2027 a la venta en Estados Unidos, con la tecnología nueva, las cifras y el precio que publica cada fuente.", "modelos.html", "modelos"),
         encoding="utf-8")
     (RAIZ / "todas.html").write_text(
         pagina_archivo(arts, "Todas las noticias", "Archivo de notas sobre el mercado de autos en Estados Unidos.", "todas.html"),
