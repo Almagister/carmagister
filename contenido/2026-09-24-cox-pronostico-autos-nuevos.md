@@ -1,7 +1,7 @@
 ---
 slug: cox-pronostico-ventas-nuevos-161
 titulo: Cox sube el pronóstico de autos nuevos 2026 a 16.1 millones; las marcas asiáticas superarían 50% del mercado
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-09-24
 resumen: La firma espera un ritmo de septiembre cerca de 16.3 millones SAAR. El Detroit 3 caería a su menor participación histórica, apenas por encima de 36%.
 dato: 16.1M

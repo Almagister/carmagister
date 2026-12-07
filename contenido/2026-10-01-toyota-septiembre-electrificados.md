@@ -1,7 +1,7 @@
 ---
 slug: toyota-septiembre-electrificados-58
 titulo: Toyota vende 201,306 unidades en septiembre y los electrificados ya son 58.2% de su mezcla
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-01
 resumen: Las ventas electrificadas de Toyota Motor North America subieron 37.8% en el mes. En el tercer trimestre, la marca llegó a 633,223 vehículos, con 57.4% electrificados.
 dato: 58.2%

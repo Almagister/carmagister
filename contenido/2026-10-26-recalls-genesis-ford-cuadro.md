@@ -1,7 +1,7 @@
 ---
 slug: recalls-genesis-g80-ford-super-duty
 titulo: Recalls a revisar antes de pujar: Genesis y G80 que deben estacionarse afuera, y 102,159 Ford con el velocímetro defectuoso
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-26
 resumen: Hyundai pide estacionar afuera 94,622 Genesis 2015-2016 y G80 2017-2020 por riesgo de incendio en el motor del asiento. Ford llama a revisión 102,159 F-150 2026 y Super Duty por un cuadro de instrumentos que puede trabarse.
 dato: 94,622

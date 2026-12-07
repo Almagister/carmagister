@@ -1,7 +1,7 @@
 ---
 slug: toyota-corolla-cross-2027
 titulo: Toyota Corolla Cross 2027: desde $25,535 y la versión híbrida rinde 42 mpg combinadas
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-02
 resumen: La SUV compacta hecha en Alabama simplifica su gama híbrida y llega este otoño. La híbrida arranca en $31,415.
 dato: 42 mpg

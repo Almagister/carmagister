@@ -1,7 +1,7 @@
 ---
 slug: ventas-tercer-trimestre-gm-toyota
 titulo: Ventas del tercer trimestre: GM sigue en la cima, pero Toyota se acerca gracias a los híbridos
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-02
 resumen: GM vendió 670,974 vehículos y Toyota 633,223. Con la gasolina a $4.43, los híbridos ganan terreno y Ford retuvo el tercer lugar por apenas 1,195 unidades.
 dato: 670,974

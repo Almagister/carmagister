@@ -1,7 +1,7 @@
 ---
 slug: toyota-rav4-2027-phev-nacs
 titulo: La RAV4 2027 sigue solo electrificada y el híbrido enchufable estrena puerto NACS
-categoria: modelos
+categoria: autos
 fecha: 2026-11-05
 resumen: Toyota anunció el 5 de noviembre que toda la RAV4 2027 es híbrida o híbrida enchufable. El PHEV añade puerto NACS, carga rápida de corriente continua y un cargador de a bordo de 11 kW. El híbrido arranca en $32,300 y el enchufable en $42,100.
 dato: 11 kW

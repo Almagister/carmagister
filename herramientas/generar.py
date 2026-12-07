@@ -34,11 +34,19 @@ INDICADORES = [
     {"et": "Ventas de autos nuevos (nov.)", "val": "15.7M", "var": "SAAR; volumen 1.2 millones", "clase": "neutro", "slug": "cox-ventas-noviembre-saar-157"},
 ]
 
+# Dos mundos, y solo dos. La clave interna de cada nota es "autos" o "subastas".
 CATEGORIAS = {
-    "subastas": {"nombre": "Subastas", "colores": ("#E3262E", "#0E1116"), "acento": "#F5F3EE"},
-    "autos-nuevos": {"nombre": "Autos nuevos", "colores": ("#3a4250", "#0E1116"), "acento": "#F5F3EE"},
-    "modelos": {"nombre": "Modelos y tecnología", "colores": ("#E3262E", "#3a1a1c"), "acento": "#F5F3EE"},
+    "autos": {"nombre": "Autos", "colores": ("#3a4250", "#0E1116"), "acento": "#F5F3EE"},
+    "subastas": {"nombre": "Subastas de autos", "colores": ("#E3262E", "#0E1116"), "acento": "#F5F3EE"},
 }
+
+# Páginas viejas que siguen existiendo para no dejar un 404. Apuntan a la sección.
+REDIRECCIONES = [
+    ("autos-nuevos.html", "autos.html", "Autos"),
+    ("modelos.html", "autos.html", "Autos"),
+    ("articulos/gm-tercer-trimestre-2026.html", "autos.html", "Autos"),
+    ("articulos/copart-opcion-ceo-adair-20-millones.html", "subastas.html", "Subastas de autos"),
+]
 
 # Orden fijo. La lista es la única fuente de iconos: no hay otras redes.
 REDES = [
@@ -176,9 +184,8 @@ def logo_html(prefijo):
 
 def nav_html(prefijo, seccion):
     items = [
-        ("subastas", "Subastas", f"{prefijo}subastas.html"),
-        ("autos-nuevos", "Autos nuevos", f"{prefijo}autos-nuevos.html"),
-        ("modelos", "Modelos", f"{prefijo}modelos.html"),
+        ("autos", "Autos", f"{prefijo}autos.html"),
+        ("subastas", "Subastas de autos", f"{prefijo}subastas.html"),
         ("todas", "Todas", f"{prefijo}todas.html"),
         ("acerca", "Acerca", f"{prefijo}acerca.html"),
     ]
@@ -300,12 +307,11 @@ def pie(prefijo):
     return f'''<footer class="pie"><div class="contenedor">
   <div>
     {logo_html(prefijo)}
-    <p>Noticias y opinión, en español, sobre el mercado de autos en Estados Unidos: subastas (Copart, IAA, Manheim), concesionarios, precios, recalls y autos nuevos.</p>
+    <p>Noticias y opinión, en español, sobre dos mundos del mercado de autos en Estados Unidos: los autos y las subastas de autos.</p>
   </div>
   <div><h2>Secciones</h2><ul>
-    <li><a href="{prefijo}subastas.html">Subastas</a></li>
-    <li><a href="{prefijo}autos-nuevos.html">Autos nuevos</a></li>
-    <li><a href="{prefijo}modelos.html">Modelos y tecnología</a></li>
+    <li><a href="{prefijo}autos.html">Autos</a></li>
+    <li><a href="{prefijo}subastas.html">Subastas de autos</a></li>
     <li><a href="{prefijo}todas.html">Todas las noticias</a></li>
     <li><a href="{prefijo}acerca.html">Acerca de</a></li>
   </ul></div>
@@ -346,7 +352,7 @@ def bloque_redes():
   <div class="boletin">
     <div>
       <h2>El resumen de la semana</h2>
-      <p>Precios de subasta, cambios en Copart, IAA y Manheim, y los autos nuevos que conviene conocer. Gratis y en español, en YouTube y en las redes de Desnudando los Negocios.</p>
+      <p>Lanzamientos, precios y recalls, y lo que pasa en Copart, IAA y Manheim. Gratis y en español, en YouTube y en las redes de Desnudando los Negocios.</p>
     </div>
     <div class="redes">{redes}</div>
   </div>
@@ -367,18 +373,16 @@ def org_ld():
 
 def pagina_inicio(arts):
     dest = next((a for a in arts if a.get("destacado") == "si"), arts[0])
+    autos = [a for a in arts if a["categoria"] == "autos"][:6]
     subastas = [a for a in arts if a["categoria"] == "subastas"][:6]
-    nuevos = [a for a in arts if a["categoria"] == "autos-nuevos"][:6]
-    modelos = [a for a in arts if a["categoria"] == "modelos"][:6]
+    n_aut = sum(1 for a in arts if a["categoria"] == "autos")
     n_sub = sum(1 for a in arts if a["categoria"] == "subastas")
-    n_nue = sum(1 for a in arts if a["categoria"] == "autos-nuevos")
-    n_mod = sum(1 for a in arts if a["categoria"] == "modelos")
     ind = "".join(
         f'<a class="indicador" href="articulos/{i["slug"]}.html"><div class="et">{e(i["et"])}</div><div class="val">{e(i["val"])}</div><div class="var {i["clase"]}">{e(i["var"])}</div></a>'
         for i in INDICADORES
     )
     titulo = f"{MARCA} | {LEMA}"
-    descripcion = "Noticias y opinión, en español, sobre subastas (Copart, IAA, Manheim), autos usados y nuevos, precios, concesionarios y recalls en Estados Unidos."
+    descripcion = "Noticias y opinión, en español, sobre dos mundos: autos (lanzamientos, tecnología, ventas, precios y recalls) y subastas de autos (Copart, IAA, Manheim, ACV y OPENLANE) en Estados Unidos."
     h = cabeza(titulo, descripcion, "", "index.html")
     h += json_ld(org_ld()) + "\n"
     h += f'<section class="indicadores" aria-label="Indicadores del mercado"><div class="contenedor">{ind}</div></section>\n<main id="contenido">\n'
@@ -395,17 +399,13 @@ def pagina_inicio(arts):
     </div>
   </a>
 </section>
+<section class="contenedor seccion" id="autos">
+  <div class="seccion-cabecera"><h2><span class="punto"></span>Autos</h2><p>Lanzamientos, tecnología, ventas, precios, recalls y gasolina · <a class="ver-todas" href="autos.html">Ver las {n_aut} →</a></p></div>
+  <div class="rejilla">{"".join(tarjeta(a, "") for a in autos)}</div>
+</section>
 <section class="contenedor seccion" id="subastas">
-  <div class="seccion-cabecera"><h2><span class="punto"></span>Subastas</h2><p>Copart · IAA · Manheim · ACV · precios mayoristas · <a class="ver-todas" href="subastas.html">Ver las {n_sub} →</a></p></div>
+  <div class="seccion-cabecera"><h2><span class="punto"></span>Subastas de autos</h2><p>Copart · IAA · Manheim · ACV · OPENLANE · precios de subasta · <a class="ver-todas" href="subastas.html">Ver las {n_sub} →</a></p></div>
   <div class="rejilla">{"".join(tarjeta(a, "") for a in subastas)}</div>
-</section>
-<section class="contenedor seccion" id="autos-nuevos">
-  <div class="seccion-cabecera"><h2><span class="punto"></span>Autos nuevos</h2><p>Lanzamientos, precios, ventas y recalls · <a class="ver-todas" href="autos-nuevos.html">Ver las {n_nue} →</a></p></div>
-  <div class="rejilla">{"".join(tarjeta(a, "") for a in nuevos)}</div>
-</section>
-<section class="contenedor seccion" id="modelos">
-  <div class="seccion-cabecera"><h2><span class="punto"></span>Modelos y tecnología</h2><p>Híbridos, eléctricos y asistencias de 2026 y 2027 · <a class="ver-todas" href="modelos.html">Ver los {n_mod} →</a></p></div>
-  <div class="rejilla">{"".join(tarjeta(a, "") for a in modelos)}</div>
 </section>
 {bloque_redes()}
 </main>
@@ -527,13 +527,12 @@ def pagina_acerca():
     <h1>Acerca de {e(MARCA)}</h1>
     <p class="bajada">{e(LEMA)}.</p>
     <div class="texto">
-      <p>{e(MARCA)} es un sitio de noticias y opinión sobre el mercado de autos en Estados Unidos. Cubrimos autos usados y nuevos, subastas como Copart, IAA y Manheim, concesionarios, precios y recalls.</p>
+      <p>{e(MARCA)} es un sitio de noticias y opinión sobre el mercado de autos en Estados Unidos. Cubre dos mundos: los autos y las subastas de autos.</p>
       <p>Lo publica el equipo detrás de Desnudando los Negocios, el canal de YouTube de Antonio Estaba. Las notas están en español y cada una enlaza a la fuente de la que salen las cifras.</p>
       <h2>Qué cubre</h2>
       <ul>
-        <li>Subastas y precios mayoristas: Copart, IAA, Manheim, Black Book y otros informes públicos.</li>
-        <li>Autos nuevos: lanzamientos, precios, ventas y recalls.</li>
-        <li>El entorno del mercado —combustible, aranceles o deuda de los compradores— cuando una fuente pública lo reporta.</li>
+        <li>Autos: lanzamientos, modelos y tecnología, ventas, precios, recalls, gasolina y aranceles.</li>
+        <li>Subastas de autos: Copart, IAA, Manheim, ACV y OPENLANE, precios de subasta, autos de salvamento e inundados, y el mercado de concesionarios y mayoreo.</li>
       </ul>
       <h2>Cómo se escribe cada nota</h2>
       <p>Partimos de información pública: comunicados, informes de precios, registros oficiales y páginas de las propias empresas. La explicamos en español, con la fecha de la nota. Las cifras pueden cambiar después de publicarse. Antes de comprar un auto en subasta o en un lote, conviene verificar el vehículo y la fuente original.</p>
@@ -568,9 +567,30 @@ def pagina_404():
     return h
 
 
+def pagina_redirect(destino, nombre, prefijo):
+    """Página mínima: meta refresh y enlace canónico a la sección que la reemplaza."""
+    canon_url = canon(destino)
+    return f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(nombre)} | {e(MARCA)}</title>
+<meta http-equiv="refresh" content="0; url=/{destino}">
+<link rel="canonical" href="{e(canon_url)}">
+<meta name="robots" content="noindex">
+<link rel="icon" href="{prefijo}favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<p>Esta página ahora está en <a href="/{destino}">{e(nombre)}</a>.</p>
+</body>
+</html>
+'''
+
+
 def escribir_sitemap(arts):
     urls = [("index.html", max(a["fecha"] for a in arts))]
-    for ruta, filtro in (("subastas.html", "subastas"), ("autos-nuevos.html", "autos-nuevos"), ("modelos.html", "modelos"), ("todas.html", None)):
+    for ruta, filtro in (("autos.html", "autos"), ("subastas.html", "subastas"), ("todas.html", None)):
         fechas = [a["fecha"] for a in arts if filtro is None or a["categoria"] == filtro]
         urls.append((ruta, max(fechas)))
     urls.append(("acerca.html", "2026-12-07"))
@@ -628,15 +648,15 @@ def main():
         (RAIZ / "articulos" / f'{a["slug"]}.html').write_text(pagina_articulo(a, arts), encoding="utf-8")
         print(f'  {a["palabras"]:>4} palabras  {a["categoria"]:<13} {a["fecha"]}  {a["slug"]}')
     (RAIZ / "index.html").write_text(pagina_inicio(arts), encoding="utf-8")
+    (RAIZ / "autos.html").write_text(
+        pagina_archivo(arts, "Autos", "Lanzamientos, modelos, tecnología, ventas, precios, recalls, gasolina y aranceles en Estados Unidos.", "autos.html", "autos"),
+        encoding="utf-8")
     (RAIZ / "subastas.html").write_text(
-        pagina_archivo(arts, "Subastas", "Noticias de Copart, IAA, Manheim, ACV y precios mayoristas en Estados Unidos.", "subastas.html", "subastas"),
+        pagina_archivo(arts, "Subastas de autos", "Copart, IAA, Manheim, ACV, OPENLANE, precios de subasta, salvamento e inundados, y el mercado de concesionarios y mayoreo.", "subastas.html", "subastas"),
         encoding="utf-8")
-    (RAIZ / "autos-nuevos.html").write_text(
-        pagina_archivo(arts, "Autos nuevos", "Lanzamientos, precios, ventas y recalls de autos nuevos en Estados Unidos.", "autos-nuevos.html", "autos-nuevos"),
-        encoding="utf-8")
-    (RAIZ / "modelos.html").write_text(
-        pagina_archivo(arts, "Modelos y tecnología", "Modelos 2026 y 2027 a la venta en Estados Unidos, con la tecnología nueva, las cifras y el precio que publica cada fuente.", "modelos.html", "modelos"),
-        encoding="utf-8")
+    for origen, destino, nombre in REDIRECCIONES:
+        prefijo = "../" if "/" in origen else ""
+        (RAIZ / origen).write_text(pagina_redirect(destino, nombre, prefijo), encoding="utf-8")
     (RAIZ / "todas.html").write_text(
         pagina_archivo(arts, "Todas las noticias", "Archivo de notas sobre el mercado de autos en Estados Unidos.", "todas.html"),
         encoding="utf-8")

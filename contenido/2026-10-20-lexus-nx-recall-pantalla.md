@@ -1,7 +1,7 @@
 ---
 slug: lexus-nx-recall-pantalla-68356
 titulo: Lexus llama a revisión a 68,356 NX 2022-2024 porque el tablero puede no mostrar advertencias
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-20
 resumen: El cuadro de instrumentos de algunos NX250, NX350, NX350 Hybrid y NX450h+ puede no mostrar la presión del aceite, la temperatura del motor o la carga eléctrica. Los concesionarios actualizarán el software sin costo; las cartas a los dueños saldrán el 7 de diciembre.
 dato: 68,356

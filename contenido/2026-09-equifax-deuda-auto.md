@@ -1,7 +1,7 @@
 ---
 slug: equifax-deuda-auto-17-billones
 titulo: Equifax: la deuda automotriz llega a $1.7 billones y la morosidad a 60+ días se mantiene en 1.8%
-categoria: subastas
+categoria: autos
 fecha: 2026-09-15
 resumen: El informe de septiembre (datos de cartera a julio) muestra más deuda y más peso subprime (21.7%), mientras los bancos recortan exposición y las captivas la aumentan.
 dato: $1.7T

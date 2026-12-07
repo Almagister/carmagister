@@ -1,7 +1,7 @@
 ---
 slug: toyota-land-cruiser-recall-106000
 titulo: Toyota llama a revisión a unas 106,000 Land Cruiser 2024-2027 por riesgo de fuga de combustible
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-14
 resumen: Una conexión del tubo de combustible cerca del tanque podría soltarse. Los concesionarios instalarán una abrazadera adicional o cambiarán el tubo sin costo. Los dueños serán notificados a mediados de diciembre.
 dato: 106,000

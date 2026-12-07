@@ -1,7 +1,7 @@
 ---
 slug: chevrolet-bolt-2027-nacs
 titulo: El Bolt 2027 de Chevrolet publica 262 millas de la EPA, puerto NACS y carga rápida en unos 25 minutos
-categoria: modelos
+categoria: autos
 fecha: 2026-12-07
 resumen: La página de Chevrolet del Bolt 2027, consultada el 7 de diciembre, lista 262 millas estimadas por la EPA, puerto NACS de serie, 210 hp y un paso del 10% al 80% en unos 25 minutos. El precio de salida que encabeza la página es $27,600. La sección de preguntas de la misma página dice $28,995.
 dato: 262 mi
