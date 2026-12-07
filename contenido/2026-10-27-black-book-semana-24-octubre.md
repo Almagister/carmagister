@@ -6,7 +6,6 @@ fecha: 2026-10-27
 resumen: En la semana terminada el 24 de octubre, los autos bajaron 0.61% y las camionetas y SUVs 0.75%. Las minivans cayeron 1.25% y la conversión en subasta subió a 58%.
 dato: -0.71%
 icono: grafica
-destacado: si
 fuente_nombre: Black Book – Market Insights, 27 de octubre de 2026
 fuente_url: https://www.blackbook.com/market-insights/market-insights-10-27-26/
 extra: Black Book – reporte en PDF, semana al 24 de octubre de 2026|https://www.blackbook.com/wp-content/uploads/2026/10/Black-Book_US_MarketInsights_10272026-1.pdf

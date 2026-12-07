@@ -226,7 +226,10 @@ a:focus-visible, button:focus-visible {
   text-decoration: none;
 }
 .destacado-tarjeta:hover { border-color: #c9c2b6; }
-.destacado-tarjeta .imagen { min-height: 210px; background-size: cover; background-position: left center; }
+.destacado-tarjeta .imagen { min-height: 210px; background: #1c232e; overflow: hidden; }
+.destacado-tarjeta .imagen img,
+.tarjeta .imagen img,
+.articulo .portada img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .destacado-tarjeta .cuerpo {
   padding: 22px 20px 26px;
   display: flex;
@@ -295,7 +298,9 @@ a:focus-visible, button:focus-visible {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .tarjeta:hover { transform: translateY(-3px); border-color: #cfc7bb; }
-.tarjeta .imagen { aspect-ratio: 16/9; background-size: cover; background-position: left center; }
+.tarjeta .imagen { aspect-ratio: 16/9; background: #1c232e; overflow: hidden; }
+.credito-mini { display: block; padding: 6px 16px 0; font-size: 0.68rem; line-height: 1.3; color: #8a8176; }
+.cuerpo .credito-mini { padding: 0; }
 .tarjeta .cuerpo { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .tarjeta h3 {
   margin: 0;
@@ -366,7 +371,10 @@ a:focus-visible, button:focus-visible {
   border: 1px solid var(--borde);
   overflow: hidden;
 }
-.articulo .portada { aspect-ratio: 16/8; background-size: cover; background-position: left center; }
+.articulo .portada-figura { margin: 0; }
+.articulo .portada { aspect-ratio: 16/9; background: #1c232e; overflow: hidden; }
+.articulo .credito { padding: 8px 20px 0; font-size: 0.78rem; color: var(--suave); line-height: 1.4; }
+.articulo .credito a { color: var(--marca-osc); }
 .articulo .contenido { padding: 24px 20px 32px; }
 .migas { font-size: 0.88rem; color: var(--suave); margin-bottom: 12px; }
 .migas a { color: var(--suave); text-decoration: none; }

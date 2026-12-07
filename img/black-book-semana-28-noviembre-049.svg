@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Black Book: el mayoreo baja 0.49% en la semana de Acción de Gracias y la conversión sube a 60%">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3262E"/><stop offset="1" stop-color="#0E1116"/></linearGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#p)"/>
+  <circle cx="680" cy="80" r="220" fill="#fff" opacity=".06"/>
+  <g color="#0E1116" opacity=".95"><polyline points="420,330 500,260 560,290 640,180 720,220" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="720" cy="220" r="16" fill="#fff"/><line x1="410" y1="360" x2="740" y2="360" stroke="#fff" stroke-width="8" opacity=".6"/></g>
+  <text x="48" y="96" font-family="system-ui,Segoe UI,Arial" font-size="26" font-weight="800" fill="#F5F3EE" letter-spacing="4">SUBASTAS</text>
+  <text x="44" y="250" font-family="system-ui,Segoe UI,Arial" font-size="92" font-weight="900" fill="#fff">-0.49%</text>
+  <text x="48" y="400" font-family="system-ui,Segoe UI,Arial" font-size="20" font-weight="600" fill="#fff" opacity=".75">Carmagister</text>
+</svg>
