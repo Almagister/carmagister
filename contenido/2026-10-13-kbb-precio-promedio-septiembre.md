@@ -1,7 +1,7 @@
 ---
 slug: kbb-precio-promedio-nuevo-septiembre-50562
 titulo: Autos nuevos: el precio promedio pagado sube a $50,562, a solo $52 del récord
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-13
 resumen: Según Kelley Blue Book, el precio de transacción promedio subió por cuarto mes seguido en septiembre. Los incentivos promediaron $3,359, 8.8% menos que hace un año.
 dato: $50,562

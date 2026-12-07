@@ -1,7 +1,7 @@
 ---
 slug: chevrolet-equinox-ev-2027-supercruise
 titulo: El Equinox EV 2027 lista 319 millas de la EPA, puerto NACS y Super Cruise disponible
-categoria: modelos
+categoria: autos
 fecha: 2026-12-07
 resumen: La página de Chevrolet del Equinox EV 2027, consultada el 7 de diciembre, pone el precio de salida en $35,395. La autonomía estimada por la EPA es de 319 millas con tracción delantera y 307 con tracción total. La pantalla es de 17.7 pulgadas y Super Cruise es disponible.
 dato: 319 mi

@@ -1,7 +1,7 @@
 ---
 slug: ford-recall-faros-super-duty-expedition
 titulo: Ford llama a revisión 41,748 Super Duty y Expedition por faros LED que pueden apagarse
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-09-22
 resumen: Un chip LED contaminado puede dejar sin luces diurnas, de estacionamiento, bajas o altas. La campaña NHTSA es la 26V606; las cartas a dueños se esperan para el 26 de octubre.
 dato: 41,748

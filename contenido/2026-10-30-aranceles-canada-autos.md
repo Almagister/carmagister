@@ -1,7 +1,7 @@
 ---
 slug: aranceles-canada-autos-octubre-2026
 titulo: Cambian los aranceles de 50% a productos de Canadá ligados a vehículos desde el 30 de octubre
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-30
 resumen: Una proclamación firmada el 23 de octubre y publicada el 30 en el Registro Federal saca algunos productos canadienses del arancel adicional de 50% y agrega otros. Rige desde las 12:01 a.m. hora del Este del 30 de octubre.
 dato: 50%

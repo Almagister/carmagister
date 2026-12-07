@@ -1,7 +1,7 @@
 ---
 slug: recalls-ford-escape-explorer-diciembre
 titulo: Dos recalls de Ford para revisar antes de pujar: 704,152 Escape y Bronco Sport, y 56,384 Explorer y Transit
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-12-04
 resumen: NHTSA reconoció el 1 de diciembre el recall 26V782, de 704,152 Ford Escape y Bronco Sport por monóxido de carbono, y el 4 de diciembre el 26V781, de 56,384 Explorer y Transit por una biela que puede romperse.
 dato: 704,152

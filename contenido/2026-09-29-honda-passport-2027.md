@@ -1,7 +1,7 @@
 ---
 slug: honda-passport-2027-precios
 titulo: Honda Passport 2027: desde $45,195 y el TrailSport llega con más altura y estilo off-road
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-09-29
 resumen: Toda la gama trae tracción integral de serie. El TrailSport Elite Blackout corona la lista en $55,195 de MSRP, más $1,595 de destino.
 dato: $45,195

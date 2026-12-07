@@ -1,7 +1,7 @@
 ---
 slug: cox-ventas-noviembre-saar-157
 titulo: Cox estima que noviembre cerró en un ritmo de 15.7 millones de autos nuevos
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-12-03
 resumen: La actualización del 3 de diciembre de Cox Automotive pone el SAAR de noviembre en 15.7 millones, por debajo de los 15.8 millones de hace un año y por encima de octubre, revisado a 15.6 millones. El volumen estimado es 1.2 millones de unidades, 6.4% menos que hace un año.
 dato: 15.7M

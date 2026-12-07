@@ -1,7 +1,7 @@
 ---
 slug: subaru-forester-2027-wilderness-hybrid
 titulo: El Forester Wilderness Hybrid 2027 es el primer Wilderness híbrido y arranca en $40,495
-categoria: modelos
+categoria: autos
 fecha: 2026-09-17
 resumen: Subaru anunció el 17 de septiembre el precio del Forester 2027. El híbrido de entrada sigue en $34,730. El Wilderness Hybrid, nuevo, cuesta $40,495, con 194 hp combinados, 9.3 pulgadas de despeje y hasta 597 millas de alcance con un tanque.
 dato: 194 hp

@@ -1,7 +1,7 @@
 ---
 slug: ford-maverick-hibrido-record-q3
 titulo: Ford: el Maverick Hybrid bate récord trimestral y la Serie F sigue camino a 50 años como pickup más vendida
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-02
 resumen: Ford vendió 509,764 vehículos en el tercer trimestre (-6.6%), pero ajustando por el fin del Escape y Corsair el volumen quedó casi plano. El Maverick Hybrid subió 59.6% a 27,793 unidades.
 dato: 27,793

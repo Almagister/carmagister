@@ -1,7 +1,7 @@
 ---
 slug: kia-sorento-2027-precios
 titulo: Kia Sorento 2027: precios desde $32,590 y casi sin cambios
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-01
 resumen: La SUV de tres filas sube apenas $200 en su versión base. La novedad más visible es un nuevo color heredado de la Telluride.
 dato: $32,590

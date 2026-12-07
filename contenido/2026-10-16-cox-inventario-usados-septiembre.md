@@ -1,7 +1,7 @@
 ---
 slug: cox-usados-septiembre-27235
 titulo: Autos usados: el precio promedio de lista llega a $27,235, el más alto desde 2022
-categoria: subastas
+categoria: autos
 fecha: 2026-10-16
 resumen: Los concesionarios tenían 2.21 millones de usados en septiembre y 49 días de inventario. Los autos de menos de $15,000 siguen escasos, con solo 34 días de oferta.
 dato: $27,235

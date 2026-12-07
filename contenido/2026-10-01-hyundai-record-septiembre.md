@@ -1,7 +1,7 @@
 ---
 slug: hyundai-record-septiembre-q3
 titulo: Hyundai rompe su récord de septiembre y del tercer trimestre impulsada por híbridos (+39%)
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-01
 resumen: Vendió 77,439 unidades en septiembre (+9%) y 246,896 en el trimestre (+3%). Tucson, Palisade, Sonata y Santa Fe lideraron las ganancias de dos dígitos.
 dato: 77,439

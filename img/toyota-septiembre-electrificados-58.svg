@@ -7,7 +7,7 @@
   <rect width="800" height="450" fill="url(#p)"/>
   <circle cx="680" cy="80" r="220" fill="#fff" opacity=".06"/>
   <g color="#0E1116" opacity=".95"><path d="M600 130 C 740 150 760 300 640 370 C 560 410 470 360 470 280 C 470 200 520 140 600 130z" fill="#fff"/><path d="M500 370 C 560 300 600 250 660 190" stroke="currentColor" stroke-width="12" fill="none" stroke-linecap="round" opacity=".5"/></g>
-  <text x="48" y="96" font-family="system-ui,Segoe UI,Arial" font-size="26" font-weight="800" fill="#F5F3EE" letter-spacing="4">AUTOS NUEVOS</text>
+  <text x="48" y="96" font-family="system-ui,Segoe UI,Arial" font-size="26" font-weight="800" fill="#F5F3EE" letter-spacing="4">AUTOS</text>
   <text x="44" y="250" font-family="system-ui,Segoe UI,Arial" font-size="92" font-weight="900" fill="#fff">58.2%</text>
   <text x="48" y="400" font-family="system-ui,Segoe UI,Arial" font-size="20" font-weight="600" fill="#fff" opacity=".75">Carmagister</text>
 </svg>

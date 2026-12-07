@@ -1,7 +1,7 @@
 ---
 slug: aaa-gasolina-record-otono-436
 titulo: AAA: la gasolina baja a $4.36, pero sigue en máximos históricos para el otoño
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-08
 resumen: El promedio nacional cayó 5 centavos en una semana. Es el primer octubre con gasolina por encima de $4 el galón. El crudo volvió a superar los $90 por barril.
 dato: $4.36

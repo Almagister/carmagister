@@ -1,7 +1,7 @@
 ---
 slug: stellantis-ram-1500-q3
 titulo: Stellantis se mantiene plana en el trimestre, pero el Ram 1500 se dispara 73% y supera a Jeep
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-01
 resumen: El grupo vendió 324,277 vehículos en EE. UU. en el tercer trimestre. Ram subió 29% como marca; Wrangler aguantó (+5%) mientras Grand Cherokee y Compass cayeron con fuerza.
 dato: +73%

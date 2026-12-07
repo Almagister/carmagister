@@ -1,7 +1,7 @@
 ---
 slug: cox-pronostico-ventas-octubre-2026
 titulo: Cox Automotive espera 1.38 millones de autos nuevos vendidos en octubre, 7.2% más que hace un año
-categoria: autos-nuevos
+categoria: autos
 fecha: 2026-10-27
 resumen: El ritmo anual de ventas (SAAR) terminaría cerca de 16.1 millones, por encima de los 16 millones de septiembre y los 15.7 millones de octubre de 2025, a pesar de la gasolina cara y la baja confianza del consumidor.
 dato: 16.1M

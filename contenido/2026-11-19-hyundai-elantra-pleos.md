@@ -1,7 +1,7 @@
 ---
 slug: hyundai-elantra-2027-pleos
 titulo: El Elantra 2027 estrena Pleos Connect y Gleo, y el híbrido 2028 apunta a 53 mpg
-categoria: modelos
+categoria: autos
 fecha: 2026-11-19
 resumen: Hyundai presentó el 19 de noviembre el Elantra 2027 y el híbrido, que será año modelo 2028. El sistema Pleos Connect usa una pantalla de 12.9 pulgadas, el asistente Gleo y actualizaciones por aire. El híbrido sube a 155 hp y busca hasta 53 mpg combinadas.
 dato: 53 mpg

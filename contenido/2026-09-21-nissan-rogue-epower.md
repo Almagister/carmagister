@@ -1,7 +1,7 @@
 ---
 slug: nissan-rogue-hybrid-2027-epower
 titulo: El Rogue Hybrid 2027 mueve las ruedas solo con motores eléctricos y el motor de gasolina carga la batería
-categoria: modelos
+categoria: autos
 fecha: 2026-09-21
 resumen: Nissan reveló el 21 de septiembre el Rogue Hybrid 2027 con e-POWER: un motor de gasolina carga la batería y dos motores eléctricos mueven las ruedas. La tracción total es de serie. El SV arranca en $35,490, más $1,575 de destino. Nissan estima 41 mpg en ciudad.
 dato: e-POWER
