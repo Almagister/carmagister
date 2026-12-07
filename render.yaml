@@ -1,0 +1,28 @@
+# Carmagister es un sitio estático. El HTML ya está en la raíz del repositorio.
+# `true` es un no-op: la especificación de Blueprints pide un buildCommand,
+# y este comando termina al instante sin instalar ni compilar nada.
+# Publicar: staticPublishPath `.` (la raíz del repo).
+services:
+  - type: web
+    name: carmagister
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: .
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    previews:
+      generation: automatic
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()

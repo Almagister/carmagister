@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /herramientas/
+Disallow: /contenido/
+
+Sitemap: https://carmagister.com/sitemap.xml

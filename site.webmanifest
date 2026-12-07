@@ -1,0 +1,17 @@
+{
+  "name": "Carmagister",
+  "short_name": "Carmagister",
+  "lang": "es",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5F3EE",
+  "theme_color": "#0E1116",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
