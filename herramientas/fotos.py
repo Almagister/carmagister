@@ -29,6 +29,19 @@ ANCHO, ALTO = 1200, 675
 
 def consultas(slug):
     reglas = [
+        (("rav4",), ["Toyota RAV4", "Toyota RAV4 Hybrid"]),
+        (("camry",), ["Toyota Camry", "Toyota Camry Hybrid"]),
+        (("toyota-bz", "bz-2027"), ["Toyota bZ4X", "Toyota electric SUV"]),
+        (("rogue",), ["Nissan Rogue", "Nissan Rogue SUV"]),
+        (("prelude",), ["Honda Prelude", "Honda coupe"]),
+        (("elantra",), ["Hyundai Elantra", "Hyundai sedan"]),
+        (("mach-e",), ["Ford Mustang Mach-E", "Ford Mustang Mach E"]),
+        (("forester",), ["Subaru Forester"]),
+        (("bolt",), ["Chevrolet Bolt EV", "Chevy Bolt"]),
+        (("equinox-ev",), ["Chevrolet Equinox", "Chevy Equinox SUV"]),
+        (("ix3", "bmw-ix3"), ["BMW iX3", "BMW electric SUV"]),
+        (("ev3",), ["Kia EV6", "Kia EV9"]),
+        (("rivian",), ["Rivian R1S", "Rivian electric SUV"]),
         (("gasolina", "diesel"), ["gasoline fuel dispenser", "petrol pump forecourt", "gas pump nozzle"]),
         (("inund", "carfax"), ["flooded automobile", "car in flood", "flooded street car"]),
         (("land-cruiser",), ["Toyota Land Cruiser", "Toyota off-road"]),
@@ -113,6 +126,7 @@ def pedir(params):
 BLOQUEAR = (
     "munch", "geirnaert", "media stage", "bénin", "benin", "1969", "1963 meteor",
     "merkur", "painting", "oil on canvas", "seized goods", "grimsr",
+    "crosstrek", "kia ray", "ray ev",
 )
 
 
@@ -128,7 +142,9 @@ def titulo_relevante(titulo):
         "lexus", "pickup", "suv", "civic", "ranger", "rav", "gas", "petrol", "pump",
         "fuel", "junk", "wreck", "salvage", "dealer", "charging", "electric", "taxi",
         "cab", "mecum", "mannheim", "dodge", "chevrolet", "nissan", "bmw", "mercedes",
-        "motor", "sedan", "wagon", "coupe",
+        "motor", "sedan", "wagon", "coupe", "subaru", "forester", "prelude",
+        "rogue", "nissan", "rivian", "elantra", "camry", "rav4", "bolt",
+        "equinox", "mustang", "hyundai", "chevrolet", "chevy",
     )
     return any(c in bajo for c in claves)
 

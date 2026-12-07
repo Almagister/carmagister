@@ -210,6 +210,7 @@ a:focus-visible, button:focus-visible {
 .etiqueta { padding: 3px 9px; border-radius: 999px; }
 .etiqueta.subastas { background: #fde8e6; color: var(--marca-osc); }
 .etiqueta.autos-nuevos { background: #eceae4; color: var(--oscuro); }
+.etiqueta.modelos { background: #f8e4e5; color: var(--marca-osc); }
 .kicker { color: var(--marca); margin: 0 0 8px; }
 .meta { color: var(--suave); font-size: 0.88rem; }
 

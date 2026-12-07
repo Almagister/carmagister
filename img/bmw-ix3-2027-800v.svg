@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="El BMW iX3 2027 arranca en $62,850 y BMW publica hasta 434 millas de la EPA">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3262E"/><stop offset="1" stop-color="#3a1a1c"/></linearGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect width="800" height="450" fill="url(#p)"/>
+  <circle cx="680" cy="80" r="220" fill="#fff" opacity=".06"/>
+  <g color="#3a1a1c" opacity=".95"><path d="M410 330 q0-40 40-48 l60-12 l60-60 q12-12 30-12 h120 q22 0 34 18 l40 54 q40 8 40 50 v20 h-424z" fill="#fff"/><circle cx="480" cy="352" r="34" fill="#fff" stroke="currentColor" stroke-width="14"/><circle cx="740" cy="352" r="34" fill="#fff" stroke="currentColor" stroke-width="14"/></g>
+  <text x="48" y="96" font-family="system-ui,Segoe UI,Arial" font-size="26" font-weight="800" fill="#F5F3EE" letter-spacing="4">MODELOS Y TECNOLOGÍA</text>
+  <text x="44" y="250" font-family="system-ui,Segoe UI,Arial" font-size="92" font-weight="900" fill="#fff">434 mi</text>
+  <text x="48" y="400" font-family="system-ui,Segoe UI,Arial" font-size="20" font-weight="600" fill="#fff" opacity=".75">Carmagister</text>
+</svg>
